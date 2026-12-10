@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bna50d203qh8a"]
+
+[ext_resource type="Script" uid="uid://uwffp6tl3uda" path="res://assets/platforms/moving_platform.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ha1ovh587gjk" path="res://tilemap_packed.png" id="2_tileset"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(54, 18)
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=1909847842]
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1661077974]
+texture_filter = 1
+texture = ExtResource("2_tileset")
+region_enabled = true
+region_rect = Rect2(180, 0, 54, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=223789916]
+shape = SubResource("RectangleShape2D_platform")
+one_way_collision = true
+one_way_collision_margin = 4.0

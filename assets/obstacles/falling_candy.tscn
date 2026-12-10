@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c8fallingcandy"]
+
+[ext_resource type="Script" path="res://assets/obstacles/falling_candy.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/obstacles/falling_candy.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_candy"]
+radius = 7.0
+
+[node name="FallingCandy" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_candy")
