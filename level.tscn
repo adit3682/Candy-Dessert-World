@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bva2dhhypab5p" path="res://assets/backgrounds/candy_world/bg_mid_hills.png" id="6_bg_mid"]
 [ext_resource type="Texture2D" uid="uid://sf2cj2rl44b3" path="res://assets/backgrounds/candy_world/bg_near_trees.png" id="7_bg_near"]
 [ext_resource type="PackedScene" uid="uid://bna50d203qh8a" path="res://assets/platforms/moving_platform.tscn" id="8_km5ld"]
+[ext_resource type="PackedScene" uid="uid://dwyslcxg5pp4" path="res://assets/monsters/candy_rocket_beast/candy_rocket_beast.tscn" id="9_rocket"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
 texture = ExtResource("1_u52ul")
@@ -252,6 +253,9 @@ position = Vector2(1267, 175)
 [node name="MarshmallowGhost2" parent="Monsters" unique_id=48154130 instance=ExtResource("3_ghost")]
 position = Vector2(1906, 470)
 
+[node name="CandyRocketBeast" parent="Monsters" unique_id=410518448 instance=ExtResource("9_rocket")]
+position = Vector2(760, 500)
+
 [node name="MovingPlatform2" parent="." unique_id=665559232 instance=ExtResource("8_km5ld")]
 position = Vector2(1087, 470)
 move_distance = 110.865
@@ -285,3 +289,11 @@ position = Vector2(3402, 519)
 
 [node name="MovingPlatform10" parent="." unique_id=619995861 instance=ExtResource("8_km5ld")]
 position = Vector2(2436, 452)
+
+[node name="CandyRocketBeast" parent="." unique_id=123130662 instance=ExtResource("9_rocket")]
+position = Vector2(1202, 378)
+
+[node name="CandyRocketBeast2" parent="." unique_id=1413068273 instance=ExtResource("9_rocket")]
+position = Vector2(2993, 466)
+detection_radius = 1000.0
+dash_travel_distance = 1000.0

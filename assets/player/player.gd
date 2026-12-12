@@ -1,14 +1,15 @@
 class_name Player
 extends CharacterBody2D
 
-## Kontroler karakter utama Candy Knight (gerak, lompat, serang, animasi, health, hit reaction, dan VFX).
 
 signal health_changed(current_hp: float, max_hp: float)
 signal died
 
 const MAX_HP: float = 3.0
 
-@export var move_speed: float = 130.0
+@export var move_speed: float = 85.0
+@export var run_speed: float = 195.0
+@export var double_tap_window: float = 0.3
 @export var jump_velocity: float = -310.0
 @export var gravity: float = 900.0
 @export var invulnerability_duration: float = 1.0
@@ -22,6 +23,13 @@ var is_invulnerable: bool = false
 var is_dead: bool = false
 var is_attacking: bool = false
 var is_hit_stunned: bool = false
+
+var _is_running: bool = false
+var _run_dir: float = 0.0
+var _a_tap_timer: float = 0.0
+var _d_tap_timer: float = 0.0
+var _a_held: bool = false
+var _d_held: bool = false
 
 var _attack_held: bool = false
 var _jump_held: bool = false
@@ -48,6 +56,11 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _a_tap_timer > 0.0:
+		_a_tap_timer = maxf(0.0, _a_tap_timer - delta)
+	if _d_tap_timer > 0.0:
+		_d_tap_timer = maxf(0.0, _d_tap_timer - delta)
+
 	# 1. Hit Stop: tahan gerakan sesaat sambil menampilkan hit flash putih
 	if _hit_stop_timer > 0.0:
 		_hit_stop_timer -= delta
@@ -80,14 +93,43 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	# 4. Input gerak horizontal: A/D atau Panah Kiri/Kanan
+	# 4. Input gerak horizontal + double-tap A / D (dalam 0.3 detik untuk Run)
+	var a_pressed := Input.is_physical_key_pressed(KEY_A)
+	var d_pressed := Input.is_physical_key_pressed(KEY_D)
+
+	if a_pressed and not _a_held:
+		if _a_tap_timer > 0.0:
+			_is_running = true
+			_run_dir = -1.0
+			_a_tap_timer = 0.0
+		else:
+			_is_running = false
+			_a_tap_timer = double_tap_window
+	_a_held = a_pressed
+
+	if d_pressed and not _d_held:
+		if _d_tap_timer > 0.0:
+			_is_running = true
+			_run_dir = 1.0
+			_d_tap_timer = 0.0
+		else:
+			_is_running = false
+			_d_tap_timer = double_tap_window
+	_d_held = d_pressed
+
 	var direction := 0.0
-	if Input.is_action_pressed("ui_left") or Input.is_physical_key_pressed(KEY_A):
+	if Input.is_action_pressed("ui_left") or a_pressed:
 		direction -= 1.0
-	if Input.is_action_pressed("ui_right") or Input.is_physical_key_pressed(KEY_D):
+	if Input.is_action_pressed("ui_right") or d_pressed:
 		direction += 1.0
 
-	velocity.x = direction * move_speed
+	# Mode run aktif hanya selama tombol arah terkait masih ditahan
+	if _is_running:
+		if (_run_dir < 0.0 and not a_pressed) or (_run_dir > 0.0 and not d_pressed) or direction != _run_dir:
+			_is_running = false
+
+	var active_speed := run_speed if _is_running else move_speed
+	velocity.x = direction * active_speed
 
 	# Input lompat: Space (just pressed) saat di lantai
 	var jump_pressed := Input.is_physical_key_pressed(KEY_SPACE) or Input.is_action_pressed("ui_accept")
@@ -95,11 +137,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 	_jump_held = jump_pressed
 
-	# Input serang: Klik Kiri atau tombol J (just pressed)
+	# Input serang: Klik Kiri atau tombol J (pertahankan kontrol; putar animasi jika tersedia)
 	var attack_pressed := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_physical_key_pressed(KEY_J)
 	if attack_pressed and not _attack_held and not is_attacking:
-		is_attacking = true
-		sprite.play("attack")
+		if sprite.sprite_frames and sprite.sprite_frames.has_animation("attack"):
+			is_attacking = true
+			sprite.play("attack")
 	_attack_held = attack_pressed
 
 	if direction != 0.0:
@@ -116,6 +159,7 @@ func take_damage(amount: float = 0.5, source_position: Vector2 = Vector2.INF) ->
 	is_invulnerable = true
 	is_attacking = false
 	is_hit_stunned = true
+	_is_running = false
 	hp = maxf(0.0, hp - amount)
 	health_changed.emit(hp, MAX_HP)
 
@@ -193,11 +237,16 @@ func _update_animation() -> void:
 	if is_attacking or is_dead or is_hit_stunned:
 		return
 	if not is_on_floor():
-		if sprite.animation != "jump":
-			sprite.play("jump")
-	elif abs(velocity.x) > 1.0:
-		if sprite.animation != "run":
-			sprite.play("run")
+		if velocity.y < 0.0:
+			if sprite.animation != "jump":
+				sprite.play("jump")
+		else:
+			if sprite.animation != "fall":
+				sprite.play("fall")
+	elif absf(velocity.x) > 1.0:
+		var target_anim := "run" if _is_running else "walk"
+		if sprite.animation != target_anim:
+			sprite.play(target_anim)
 	else:
 		if sprite.animation != "idle":
 			sprite.play("idle")

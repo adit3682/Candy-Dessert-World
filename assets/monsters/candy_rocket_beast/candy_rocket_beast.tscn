@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://c8candyrocketbeast"]
+
+[ext_resource type="Script" path="res://assets/monsters/candy_rocket_beast/candy_rocket_beast.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/monsters/candy_rocket_beast/candy_rocket_idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/monsters/candy_rocket_beast/candy_rocket_dash.png" id="3_dash"]
+[ext_resource type="Texture2D" path="res://assets/monsters/candy_rocket_beast/candy_rocket_smoke.png" id="4_smoke"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/monsters/candy_rocket_beast/sfx_candy_rocket_warning.mp3" id="5_warn_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/monsters/candy_rocket_beast/sfx_candy_rocket_dash.mp3" id="6_dash_sfx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 160.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier"]
+size = Vector2(18, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dash_0"]
+atlas = ExtResource("3_dash")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dash_1"]
+atlas = ExtResource("3_dash")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dash_2"]
+atlas = ExtResource("3_dash")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dash_3"]
+atlas = ExtResource("3_dash")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("2_idle")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
+atlas = ExtResource("2_idle")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
+atlas = ExtResource("2_idle")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rocket"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dash_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dash_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dash_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dash_3")
+}],
+"loop": true,
+"name": &"dash",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smk_0"]
+atlas = ExtResource("4_smoke")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smk_1"]
+atlas = ExtResource("4_smoke")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smk_2"]
+atlas = ExtResource("4_smoke")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smk_3"]
+atlas = ExtResource("4_smoke")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smk_4"]
+atlas = ExtResource("4_smoke")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smk_5"]
+atlas = ExtResource("4_smoke")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smoke"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smk_5")
+}],
+"loop": true,
+"name": &"smoke",
+"speed": 14.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(76, 32)
+
+[node name="CandyRocketBeast" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 255
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="PathBarrier" type="StaticBody2D" parent="."]
+position = Vector2(96, -24)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathBarrier"]
+shape = SubResource("RectangleShape2D_barrier")
+disabled = true
+
+[node name="RocketBody" type="Node2D" parent="."]
+visible = false
+z_index = 6
+
+[node name="SmokeSprite" type="AnimatedSprite2D" parent="RocketBody"]
+visible = false
+texture_filter = 1
+position = Vector2(52, 0)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_smoke")
+animation = &"smoke"
+
+[node name="MainSprite" type="AnimatedSprite2D" parent="RocketBody"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_rocket")
+animation = &"idle"
+
+[node name="HitBox" type="Area2D" parent="RocketBody"]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RocketBody/HitBox"]
+shape = SubResource("RectangleShape2D_hitbox")
+
+[node name="DashSFX" type="AudioStreamPlayer2D" parent="RocketBody"]
+stream = ExtResource("6_dash_sfx")
+volume_db = -2.0
+max_distance = 600.0
+attenuation = 1.2
+
+[node name="WarningSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_warn_sfx")
+volume_db = -4.0
+
+[node name="DangerOverlay" type="CanvasLayer" parent="."]
+layer = 15
+visible = false
+
+[node name="RedTint" type="ColorRect" parent="DangerOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.85, 0.1, 0.2, 0.25)
+
+[node name="CenterContainer" type="CenterContainer" parent="DangerOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DangerLabel" type="Label" parent="DangerOverlay/CenterContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.262745, 0.290196, 0.372549, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 52
+text = "DANGER"
+horizontal_alignment = 1
+vertical_alignment = 1

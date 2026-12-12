@@ -24,6 +24,7 @@ var hover_time: float = 0.0
 @onready var detection_area: Area2D = $DetectionArea
 @onready var detection_shape: CollisionShape2D = $DetectionArea/CollisionShape2D
 @onready var damage_area: Area2D = $DamageArea
+@onready var fly_sfx: AudioStreamPlayer2D = $FlySFX
 
 
 func _ready() -> void:
@@ -38,6 +39,7 @@ func _ready() -> void:
 
 	detection_area.body_entered.connect(_on_detection_body_entered)
 	detection_area.body_exited.connect(_on_detection_body_exited)
+	sprite.frame_changed.connect(_on_sprite_frame_changed)
 
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation("fly"):
 		sprite.play("fly")
@@ -88,6 +90,12 @@ func _check_player_contact() -> void:
 	for body in damage_area.get_overlapping_bodies():
 		if body.is_in_group("player") and body.has_method("take_damage"):
 			body.take_damage(contact_damage, global_position)
+
+
+func _on_sprite_frame_changed() -> void:
+	if sprite.animation == "fly" and sprite.frame == 0:
+		if fly_sfx and not fly_sfx.playing:
+			fly_sfx.play()
 
 
 func _on_detection_body_entered(body: Node2D) -> void:

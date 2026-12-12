@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dplifx3c2prrx" path="res://assets/monsters/cupcake/cupcake_monster.tscn" id="5_7j8ne"]
 [ext_resource type="PackedScene" uid="uid://c8marshghost" path="res://assets/monsters/marshmallow_ghost/marshmallow_ghost.tscn" id="6_7dov7"]
 [ext_resource type="PackedScene" uid="uid://dpxyhfxvdpvor" path="res://assets/player/player.tscn" id="7_ehv2h"]
+[ext_resource type="PackedScene" uid="uid://dwyslcxg5pp4" path="res://assets/monsters/candy_rocket_beast/candy_rocket_beast.tscn" id="8_7dov7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vonw3"]
 texture = ExtResource("1_u52ul")
@@ -213,3 +214,9 @@ position = Vector2(1734, 339)
 
 [node name="Player" parent="." unique_id=1415366672 instance=ExtResource("7_ehv2h")]
 position = Vector2(322, 514)
+
+[node name="CandyRocketBeast" parent="." unique_id=2067176996 instance=ExtResource("8_7dov7")]
+position = Vector2(1863, 364)
+
+[node name="CandyRocketBeast2" parent="." unique_id=1500670537 instance=ExtResource("8_7dov7")]
+position = Vector2(1863, 443)

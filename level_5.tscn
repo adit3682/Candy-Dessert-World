@@ -1,0 +1,50 @@
+[gd_scene format=4 uid="uid://c8level5candy"]
+
+[ext_resource type="Texture2D" uid="uid://dg8f3tpngy087" path="res://assets/backgrounds/candy_world/bg_far_sky.png" id="1_bg_far"]
+[ext_resource type="Texture2D" uid="uid://bva2dhhypab5p" path="res://assets/backgrounds/candy_world/bg_mid_hills.png" id="2_bg_mid"]
+[ext_resource type="Texture2D" uid="uid://sf2cj2rl44b3" path="res://assets/backgrounds/candy_world/bg_near_trees.png" id="3_bg_near"]
+[ext_resource type="PackedScene" uid="uid://dpxyhfxvdpvor" path="res://assets/player/player.tscn" id="4_player"]
+
+[node name="level_5" type="Node2D"]
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -100
+
+[node name="FarSky" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.1, 0)
+repeat_size = Vector2(768, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/FarSky"]
+texture_filter = 1
+position = Vector2(0, 136)
+scale = Vector2(2, 2)
+texture = ExtResource("1_bg_far")
+centered = false
+
+[node name="MidHills" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.3, 0.05)
+repeat_size = Vector2(768, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/MidHills"]
+texture_filter = 1
+position = Vector2(0, 136)
+scale = Vector2(2, 2)
+texture = ExtResource("2_bg_mid")
+centered = false
+
+[node name="NearTrees" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.55, 0.1)
+repeat_size = Vector2(768, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/NearTrees"]
+texture_filter = 1
+position = Vector2(0, 136)
+scale = Vector2(2, 2)
+texture = ExtResource("3_bg_near")
+centered = false
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(120, 480)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://assets/monsters/marshmallow_ghost/marshmallow_ghost.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/monsters/marshmallow_ghost/animations/marshmallow_ghost_fly.png" id="2_fly"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/monsters/marshmallow_ghost/sfx_marshmallow_ghost_fly.mp3" id="3_fly_sfx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fly_0"]
 atlas = ExtResource("2_fly")
@@ -75,3 +76,9 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
 shape = SubResource("CircleShape2D_body")
+
+[node name="FlySFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_fly_sfx")
+volume_db = -8.0
+max_distance = 260.0
+attenuation = 1.5

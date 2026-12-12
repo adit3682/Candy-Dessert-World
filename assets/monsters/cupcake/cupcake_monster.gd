@@ -16,6 +16,7 @@ var spawn_x: float = 0.0
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ledge_check: RayCast2D = $LedgeCheck
 @onready var damage_area: Area2D = $DamageArea
+@onready var hop_sfx: AudioStreamPlayer2D = $HopSFX
 
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func _ready() -> void:
 	spawn_x = global_position.x
 	direction = 1 if start_direction >= 0 else -1
 	_update_facing()
+	sprite.frame_changed.connect(_on_sprite_frame_changed)
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation("hop"):
 		sprite.play("hop")
 
@@ -53,6 +55,12 @@ func _check_player_contact() -> void:
 	for body in damage_area.get_overlapping_bodies():
 		if body.is_in_group("player") and body.has_method("take_damage"):
 			body.take_damage(contact_damage, global_position)
+
+
+func _on_sprite_frame_changed() -> void:
+	if sprite.animation == "hop" and sprite.frame == 1 and is_on_floor():
+		if hop_sfx and not hop_sfx.playing:
+			hop_sfx.play()
 
 
 func _update_facing() -> void:
